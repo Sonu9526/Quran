@@ -63,8 +63,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .sidebar-note:hover{transform:translateY(-2px);border-color:rgba(216,182,106,.38);background:rgba(255,255,255,.07)}
 .sidebar-note-mark{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border-radius:10px;color:var(--gold);background:rgba(216,182,106,.11);font-size:21px}
 .sidebar-note strong,.sidebar-note small{display:block}
+.sidebar-verse{min-width:0}
 .sidebar-note strong{font:500 11px "Playfair Display",Georgia,serif;color:#f5ecd2}
 .sidebar-note small{margin-top:4px;color:#b8c4b8;font-size:9px;line-height:1.35}
+.sidebar-note .sidebar-reflection-source{margin-top:5px;color:#e4c978;font-size:8px;letter-spacing:.02em}
 .reflection-refresh{margin-left:auto;color:var(--gold);font-size:18px}
 .sidebar-footer{display:flex;align-items:center;gap:8px;margin:16px 4px 0;color:#aab8aa;font-size:9px;letter-spacing:.02em}
 .status-dot{width:6px;height:6px;border-radius:50%;background:#8aa980;box-shadow:0 0 0 4px rgba(138,169,128,.12)}
@@ -84,7 +86,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero-intro{max-width:540px;margin:0;color:#f2f0e8;font-size:13px;line-height:1.7}
 .hero-reflection{display:none;align-items:flex-start;gap:10px;max-width:550px;margin-top:14px;padding:10px 12px;border-left:2px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(7,31,22,.42)}
 .reflection-mark{color:#e4bf67;font-size:19px;line-height:1}
-.hero-reflection p{flex:1;margin:0;color:#fbf5e4;font-size:12px;line-height:1.55;font-style:italic}
+.reflection-copy{flex:1;min-width:0}
+.hero-reflection p{margin:0;color:#fbf5e4;font-size:12px;line-height:1.55;font-style:italic}
+.reflection-source{display:inline-block;margin-top:4px;color:#efd687;font-size:10px;font-weight:600;text-decoration:none}
+.reflection-source:hover{text-decoration:underline}
 .reflection-next{flex:0 0 28px;width:28px;height:28px;margin:-5px -4px 0 0;border:1px solid rgba(216,182,106,.36);border-radius:50%;color:#f3d67f;background:rgba(7,31,22,.45);font-size:18px;line-height:1;cursor:pointer;transition:transform .2s ease,background .2s ease}
 .reflection-next:hover{transform:rotate(45deg);background:rgba(216,182,106,.16)}
 .hero-ornament{position:relative;display:block;width:52px;height:10px;margin-top:16px;border-top:1px solid rgba(216,182,106,.65)}
