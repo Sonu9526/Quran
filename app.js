@@ -46,7 +46,6 @@ document.getElementById("ambient-toggle").checked=ambientEnabled;
 document.getElementById("ambient-toggle").onchange=function(e){ambientEnabled=e.target.checked;try{localStorage.setItem("malayalam-quran-ambient-v1",ambientEnabled?"1":"0")}catch(x){}applyAmbient()};
 document.getElementById("motion-toggle").onchange=function(e){motionEnabled=e.target.checked;try{localStorage.setItem("malayalam-quran-reduced-motion-v1",motionEnabled?"1":"0")}catch(x){}applyMotion();applyAmbient()};
 document.getElementById("reflection-next").onclick=showReflection;
-document.getElementById("reflection-sidebar").onclick=showReflection;
 showReflection();
 applyAmbient();applyMotion();
 document.querySelectorAll(".filter").forEach(function(b){b.onclick=function(){filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(function(x){x.classList.toggle("active",x===b);x.setAttribute("aria-selected",x===b?"true":"false")});render()}});
