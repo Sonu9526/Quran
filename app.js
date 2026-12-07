@@ -3,6 +3,7 @@
 var tracks=window.QURAN_TRACKS||[],key="malayalam-quran-progress-v1",audio=document.getElementById("audio"),list=document.getElementById("list"),ambient=document.querySelector(".ambient-video"),state;
 var reducedMotionQuery=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
 if(ambient){ambient.autoplay=false;ambient.removeAttribute("autoplay");if(reducedMotionQuery&&reducedMotionQuery.matches)ambient.pause()}
+var reflections=["Let each recitation draw your heart nearer to Allah.","Carry patience, gratitude, and mercy into the day.","Make a little room for remembrance in every day.","Listen with an open heart; walk forward with gentle purpose.","May every verse invite reflection, gratitude, and good.","Begin in stillness, and let faith guide your next step.","Let the words you hear shape the kindness you share.","Return to what brings your heart closer to its Creator."],reflectionIndex=-1;
 try{state=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){state={}}
 state.completedIds=Array.isArray(state.completedIds)?state.completedIds:[];state.lastPosition=Number(state.lastPosition)||0;
 var done=new Set(state.completedIds),index=Math.max(0,tracks.findIndex(function(t){return t.id===state.lastPlayedId})),filter="all",query="",pending=0;
@@ -14,6 +15,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp
 function time(n){return Number.isFinite(n)&&n>=0?Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0"):"0:00"}
 function trackDuration(seconds){var n=Math.max(0,Math.floor(Number(seconds)||0)),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):m+":"+String(s).padStart(2,"0")}
 function durationLabel(seconds){var mins=Math.max(0,Math.round((Number(seconds)||0)/60)),hours=Math.floor(mins/60),rest=mins%60;return hours?hours+"h"+(rest?" "+rest+"m":""):mins+"m"}
+function showReflection(){var choices=reflections.map(function(_,i){return i}).filter(function(i){return i!==reflectionIndex});reflectionIndex=choices[Math.floor(Math.random()*choices.length)];document.querySelectorAll("[data-reflection]").forEach(function(el){el.textContent=reflections[reflectionIndex]})}
 function save(pos){if(tracks[index])state.lastPlayedId=tracks[index].id;if(Number.isFinite(pos))state.lastPosition=pos;try{localStorage.setItem(key,JSON.stringify({completedIds:Array.from(done),lastPlayedId:state.lastPlayedId,lastPosition:state.lastPosition}))}catch(e){}resumeText()}
 function resumeText(){var i=tracks.findIndex(function(t){return t.id===state.lastPlayedId}),b=document.getElementById("resume");b.disabled=i<0;document.getElementById("resume-caption").textContent=i<0?"Start with the first Surah":"Surah "+tracks[i].id+" · "+parts(tracks[i]).name}
 function progress(){var n=tracks.length,c=done.size,p=n?Math.round(c/n*100):0,totalSeconds=tracks.reduce(function(sum,t){return sum+(Number(t.duration)||0)},0),remainingSeconds=tracks.reduce(function(sum,t){return sum+(done.has(t.id)?0:(Number(t.duration)||0))},0);document.getElementById("done").textContent=c;document.getElementById("total").textContent=n;document.getElementById("pct").textContent=p+"%";document.getElementById("fill").style.width=p+"%";document.querySelector(".progress-track").setAttribute("aria-valuemax",n);document.querySelector(".progress-track").setAttribute("aria-valuenow",c);document.getElementById("remaining").textContent=(n-c)+" remaining";document.getElementById("recordings").textContent=n+" recordings";document.getElementById("nav-total").textContent=n;document.getElementById("alln").textContent=n;document.getElementById("donen").textContent=c;document.getElementById("leftn").textContent=n-c;document.getElementById("time-left").textContent=durationLabel(remainingSeconds);document.getElementById("time-detail").textContent=durationLabel(totalSeconds-remainingSeconds)+" marked complete of "+durationLabel(totalSeconds)}
@@ -43,6 +45,9 @@ document.getElementById("shuffle").onclick=function(){shuffleEnabled=!shuffleEna
 document.getElementById("ambient-toggle").checked=ambientEnabled;
 document.getElementById("ambient-toggle").onchange=function(e){ambientEnabled=e.target.checked;try{localStorage.setItem("malayalam-quran-ambient-v1",ambientEnabled?"1":"0")}catch(x){}applyAmbient()};
 document.getElementById("motion-toggle").onchange=function(e){motionEnabled=e.target.checked;try{localStorage.setItem("malayalam-quran-reduced-motion-v1",motionEnabled?"1":"0")}catch(x){}applyMotion();applyAmbient()};
+document.getElementById("reflection-next").onclick=showReflection;
+document.getElementById("reflection-sidebar").onclick=showReflection;
+showReflection();
 applyAmbient();applyMotion();
 document.querySelectorAll(".filter").forEach(function(b){b.onclick=function(){filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(function(x){x.classList.toggle("active",x===b);x.setAttribute("aria-selected",x===b?"true":"false")});render()}});
 document.getElementById("search").oninput=function(e){query=e.target.value.trim().toLocaleLowerCase();render()};

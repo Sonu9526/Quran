@@ -48,10 +48,11 @@
       </nav>
 
       <div class="sidebar-spacer"></div>
-      <div class="sidebar-note">
+      <button class="sidebar-note" id="reflection-sidebar" type="button" aria-label="Show another Islamic-inspired reflection">
         <span class="sidebar-note-mark" aria-hidden="true">۞</span>
-        <span><strong>A little space to listen.</strong><small>May your listening bring you peace.</small></span>
-      </div>
+        <span><strong>DAILY REFLECTION</strong><small data-reflection>Let each recitation draw your heart nearer to Allah.</small></span>
+        <span class="reflection-refresh" aria-hidden="true">↻</span>
+      </button>
       <div class="sidebar-footer"><span class="status-dot"></span><span>Made for mindful listening</span></div>
     </aside>
 
@@ -67,6 +68,11 @@
           <p class="eyebrow"><span class="eyebrow-line"></span>A QUIET SPACE TO LISTEN</p>
           <h1 id="hero-title">Stay close to <em>the words.</em></h1>
           <p class="hero-intro">Listen through the Malayalam Quran, one Surah at a time.<br class="desktop-break"> Your place is saved as you go.</p>
+          <div class="hero-reflection">
+            <span class="reflection-mark" aria-hidden="true">✧</span>
+            <p data-reflection aria-live="polite">Let each recitation draw your heart nearer to Allah.</p>
+            <button class="reflection-next" id="reflection-next" type="button" aria-label="Show another reflection">↻</button>
+          </div>
           <span class="hero-ornament" aria-hidden="true"></span>
         </div>
         <div class="hero-actions">
