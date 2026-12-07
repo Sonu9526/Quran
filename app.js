@@ -2,7 +2,7 @@
 "use strict";
 var tracks=window.QURAN_TRACKS||[],key="malayalam-quran-progress-v1",audio=document.getElementById("audio"),list=document.getElementById("list"),ambient=document.querySelector(".ambient-video"),state;
 var reducedMotionQuery=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
-if(ambient&&reducedMotionQuery&&reducedMotionQuery.matches){ambient.autoplay=false;ambient.pause()}
+if(ambient){ambient.autoplay=false;ambient.removeAttribute("autoplay");if(reducedMotionQuery&&reducedMotionQuery.matches)ambient.pause()}
 try{state=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){state={}}
 state.completedIds=Array.isArray(state.completedIds)?state.completedIds:[];state.lastPosition=Number(state.lastPosition)||0;
 var done=new Set(state.completedIds),index=Math.max(0,tracks.findIndex(function(t){return t.id===state.lastPlayedId})),filter="all",query="",pending=0;
@@ -28,7 +28,7 @@ function advance(shouldPlay){var target=nextIndex();if(target===index)return;loa
 function setNavActive(name){document.querySelectorAll(".nav-link").forEach(function(b){var active=b.dataset.nav===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
 function openPanel(name){var backdrop=document.getElementById("panel-backdrop");document.getElementById("downloads-panel").hidden=name!=="downloads";document.getElementById("settings-panel").hidden=name!=="settings";backdrop.hidden=false;var panel=document.getElementById(name+"-panel");var close=panel.querySelector("[data-close-panel]");if(close)close.focus()}
 function closePanel(){document.getElementById("panel-backdrop").hidden=true;setNavActive("home")}
-function applyAmbient(){var disabled=!ambientEnabled||motionEnabled||(reducedMotionQuery&&reducedMotionQuery.matches);document.body.classList.toggle("ambient-off",!ambientEnabled);if(!ambient)return;if(disabled){ambient.pause()}else{var p=ambient.play();if(p&&p.catch)p.catch(function(){})}}
+function applyAmbient(){var disabled=!ambientEnabled||motionEnabled||(reducedMotionQuery&&reducedMotionQuery.matches),playing=!audio.paused&&!audio.ended;document.body.classList.toggle("ambient-off",!ambientEnabled);document.body.classList.toggle("ambient-playing",playing&&!disabled);if(!ambient)return;if(disabled||!playing){ambient.pause();return}if(ambient.paused){var p=ambient.play();if(p&&p.catch)p.catch(function(){})}}
 function applyMotion(){document.documentElement.classList.toggle("reduce-motion",motionEnabled);document.getElementById("motion-toggle").checked=motionEnabled}
 document.getElementById("play").onclick=function(){audio.paused?playAt(index):audio.pause()};
 document.getElementById("prev").onclick=function(){if(audio.currentTime>4){audio.currentTime=0;update()}else load(Math.max(0,index-1))};
@@ -57,9 +57,9 @@ document.getElementById("panel-backdrop").onclick=function(e){if(e.target===e.cu
 document.getElementById("seek").oninput=function(e){if(audio.duration>0){audio.currentTime=Number(e.target.value)/1000*audio.duration;update()}};
 audio.onloadedmetadata=function(){if(pending>0&&audio.duration>0){audio.currentTime=Math.min(pending,audio.duration-.2);pending=0}update()};
 audio.ontimeupdate=function(){update();if(Math.abs(audio.currentTime-(state.lastPosition||0))>5)save(audio.currentTime)};
-audio.onplay=function(){save(Math.max(audio.currentTime||0,pending||0));update();render()};
-audio.onpause=update;
-audio.onended=function(){mark(tracks[index].id,true);update();if(document.getElementById("autonext").checked&&(shuffleEnabled||index<tracks.length-1)){advance(true)}};
+audio.onplay=function(){applyAmbient();save(Math.max(audio.currentTime||0,pending||0));update();render()};
+audio.onpause=function(){applyAmbient();update()};
+audio.onended=function(){applyAmbient();mark(tracks[index].id,true);update();if(document.getElementById("autonext").checked&&(shuffleEnabled||index<tracks.length-1)){advance(true)}};
 audio.onerror=function(){if(audio.src)document.getElementById("error").textContent="Audio could not load. Check the Malayalam only folder."};
 window.onpagehide=function(){if(tracks[index])save(audio.currentTime||state.lastPosition)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.getElementById("panel-backdrop").hidden){closePanel();return}if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();document.getElementById("search").focus()}});

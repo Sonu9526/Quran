@@ -2,7 +2,7 @@
 
 A responsive static web app for listening through 114 Malayalam Quran Surah recordings. Each MP3 contains a full Surah, so completion and remaining time are tracked per Surah rather than per verse.
 
-The player includes seeking, playback speed, previous and next controls, auto-play, repeat, shuffle, favorites, and resume support. Completion and the last playback position are saved in the browser's local storage. The library shows each recording's duration and the dashboard estimates how much listening time remains. The responsive dashboard uses the included mosque artwork and ambient video, with navigation for progress, downloads, and listening settings.
+The player includes seeking, playback speed, previous and next controls, auto-play, repeat, shuffle, favorites, and resume support. Completion and the last playback position are saved in the browser's local storage. The library shows each recording's duration and the dashboard estimates how much listening time remains. The responsive dashboard uses the included mosque artwork and plays its ambient mosque video only while Quran audio is playing, with navigation for progress, downloads, and listening settings.
 
 ## Run locally
 

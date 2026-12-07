@@ -33,6 +33,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .ambient-background{position:fixed;inset:0 0 0 var(--sidebar-width);z-index:0;overflow:hidden;pointer-events:none;background:#173d2b url("player-artwork.png") center/cover no-repeat}
 .ambient-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.3;filter:saturate(.86) brightness(.58)}
 .ambient-overlay{position:absolute;inset:0;background:linear-gradient(118deg,rgba(7,31,22,.91),rgba(9,40,27,.76) 50%,rgba(7,31,22,.84)),radial-gradient(ellipse at 80% 0,rgba(216,182,106,.16),transparent 48%)}
+.ambient-playing .ambient-video{opacity:.46;filter:saturate(1) brightness(.76)}
+.ambient-playing .ambient-overlay{background:linear-gradient(118deg,rgba(7,31,22,.86),rgba(9,40,27,.68) 50%,rgba(7,31,22,.78)),radial-gradient(ellipse at 80% 0,rgba(216,182,106,.18),transparent 48%)}
 .ambient-off .ambient-video{display:none}
 .app-layout{position:relative;z-index:1;display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);min-height:100vh}
 
